@@ -1,11 +1,11 @@
-"""Mausam application entry point."""
+"""Start the Mausam desktop application."""
 
-import tkinter as tk
+from window_view import create_window, create_heading
 
 
 def main():
-    window = tk.Tk()
-    window.title("Mausam")
+    window = create_window()
+    create_heading(window)
     window.mainloop()
 
 
