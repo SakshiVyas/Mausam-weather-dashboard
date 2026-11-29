@@ -1,12 +1,11 @@
-"""Start the Mausam desktop application."""
+"""Start the Mausam desktop application"""
 
-from window_view import create_window, create_heading
+from weather_dashboard import WeatherDashboard
 
 
 def main():
-    window = create_window()
-    create_heading(window)
-    window.mainloop()
+    dashboard = WeatherDashboard()
+    dashboard.run()
 
 
 if __name__ == "__main__":
