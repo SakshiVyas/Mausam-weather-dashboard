@@ -1,5 +1,8 @@
 """Connect city search and current weather."""
+import tkinter as tk
 
+from forecast_view import show_forecast
+from ui_colours import BACKGROUND_COLOUR
 from weather_api import WeatherAPI
 from search_view import SearchView
 from current_weather_view import CurrentWeatherView
@@ -15,6 +18,7 @@ class WeatherDashboard:
         self.search_view.create_search()
         self.search_view.create_suggestions()
         self.current_weather_view = CurrentWeatherView(self.window)
+        self.forecast_frame = tk.Frame(self.window, bg=BACKGROUND_COLOUR)
 
     def format_temperature(self, temperature):
         return f"{temperature:.1f} °C"
@@ -27,6 +31,8 @@ class WeatherDashboard:
             return
 
         self.current_weather_view.show_weather(city, weather["current"], self.format_temperature)
+        show_forecast(self.forecast_frame, weather["daily"], self.format_temperature)
+        self.forecast_frame.pack(padx=40, pady=10, fill="x")
 
     def run(self):
         self.window.mainloop()
