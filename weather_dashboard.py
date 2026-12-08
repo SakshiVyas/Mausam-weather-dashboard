@@ -3,6 +3,7 @@
 import tkinter as tk
 
 from weather_api import WeatherAPI
+from favourites import FavouritesManager
 from forecast_view import show_forecast
 from search_view import SearchView
 from current_weather_view import CurrentWeatherView
@@ -11,12 +12,15 @@ from temperature import format_temperature
 from ui_colours import BACKGROUND_COLOUR, TEXT_COLOUR
 from window_view import create_window, create_heading
 from temperature_view import TemperatureView
+from favourites_view import FavouritesView
 
 
 class WeatherDashboard:
     def __init__(self):
         self.window = create_window()
         self.weather_api = WeatherAPI()
+        self.favourites_manager = FavouritesManager()
+        self.selected_city = None
         self.temperature_unit = "C"
         self.current_weather = None
         self.displayed_city = None
@@ -27,6 +31,7 @@ class WeatherDashboard:
         self.search_view.create_search()
         self.temperature_view = TemperatureView(self)
 
+        self.favourites_view = FavouritesView(self)
 
         self.search_view.create_suggestions()
         self.current_weather_view = CurrentWeatherView(self.window)

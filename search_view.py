@@ -92,6 +92,7 @@ class SearchView:
     def update_suggestions(self, event=None):
         city_name = self.city_entry.get().strip()
         self.show_message("")
+        self.dashboard.selected_city = None
 
         if len(city_name) < 3:
             self.dashboard.suggestion_list.place_forget()
@@ -127,12 +128,14 @@ class SearchView:
         dashboard = self.dashboard
         self.city_entry.delete(0, tk.END)
         self.city_entry.insert(0, location_label(city))
+        dashboard.selected_city = city
         dashboard.suggestion_list.place_forget()
         dashboard.display_weather(city)
 
     def clear_search(self, event=None):
         self.city_entry.delete(0, tk.END)
         self.show_message("")
+        self.dashboard.selected_city = None
         self.city_results = []
         self.dashboard.suggestion_list.place_forget()
 
