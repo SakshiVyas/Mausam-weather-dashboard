@@ -42,7 +42,9 @@ class WeatherAPI:
             ],
             "daily": [
                 "temperature_2m_max",
-                "temperature_2m_min"
+                "temperature_2m_min",
+                "temperature_2m_mean",
+                "precipitation_sum"
             ],
             "timezone": "auto",
             "forecast_days": 7

@@ -2,12 +2,13 @@
 
 import tkinter as tk
 
+from chart_manager import ChartManager
 from weather_api import WeatherAPI
 from favourites import FavouritesManager
 from forecast_view import show_forecast
 from search_view import SearchView
 from current_weather_view import CurrentWeatherView
-from temperature import format_temperature
+from temperature import convert_temperature, format_temperature
 
 from ui_colours import BACKGROUND_COLOUR, TEXT_COLOUR
 from window_view import create_window, create_heading
@@ -37,6 +38,8 @@ class WeatherDashboard:
         self.current_weather_view = CurrentWeatherView(self.window)
 
         self.forecast_frame = tk.Frame(self.window, bg=BACKGROUND_COLOUR)
+        self.chart_frame = tk.Frame(self.window, bg=BACKGROUND_COLOUR)
+        self.chart_manager = ChartManager(self.chart_frame)
 
     def make_button(self, parent, text, command, background):
         button = tk.Label(parent, text=text, font=("Arial", 12), bg=background,
@@ -80,6 +83,15 @@ class WeatherDashboard:
         show_forecast(self.forecast_frame, daily, self.format_temperature)
 
         self.forecast_frame.pack(padx=40, pady=10, fill="x")
+
+        # Preserve the Celsius values for subsequent unit changes.
+        chart_daily = dict(daily)
+        chart_daily["temperature_2m_mean"] = [
+            convert_temperature(value, self.temperature_unit)
+            for value in daily["temperature_2m_mean"]
+        ]
+        self.chart_manager.update_chart(chart_daily, self.temperature_unit)
+        self.chart_frame.pack(padx=40, pady=10, fill="x")
 
     def run(self):
         self.window.mainloop()
